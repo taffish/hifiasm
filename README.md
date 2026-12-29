@@ -1,39 +1,33 @@
-# taf-hifiasm
+# hifiasm
 
-TAFFISH wrapper for [hifiasm](https://github.com/chhylp123/hifiasm), a fast
-haplotype-resolved de novo assembler for PacBio HiFi reads, ONT R10 reads,
-Hi-C phasing, trio binning, ultralong-read integration, and T2T-oriented
-assembly modes.
+hifiasm builds haplotype-resolved genome assemblies from PacBio HiFi or Oxford Nanopore R10 reads.
 
-This app packages upstream hifiasm `0.25.0` as a single-command TAFFISH tool.
-The upstream binary reports the internal source version `0.25.0-r726` via
-`hifiasm --version`.
+> If you use TAFFISH in your research, please [cite the TAFFISH paper](https://doi.org/10.1093/bioinformatics/btag825).
 
-Release `0.25.0-r2` is a help-only TAFFISH update. It keeps the upstream
-software, Dockerfile, runtime dependencies, smoke tests, and command behavior
-unchanged from `0.25.0-r1`, and refreshes the terminal `taf-hifiasm --help`
-text.
+**TAFFISH Tool** · `hifiasm` · `0.25.0-r2` · [Upstream](https://hifiasm.readthedocs.io/en/latest/) · [TAFFISH Hub](https://taffish.github.io/en/apps/hifiasm/0.25.0-r2/)
+
+**[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
 
 ## Installation
 
-Install from the public TAFFISH Hub index:
+New to TAFFISH? [Install TAFFISH](https://github.com/taffish/taffish-docs/blob/main/en/quick-start.en.md#install-taffish) and prepare a supported container backend first.
+
+Container platforms: `linux/amd64`, `linux/arm64`.
 
 ```sh
 taf update
-taf install hifiasm
-```
-
-Install the exact release:
-
-```sh
 taf install hifiasm 0.25.0-r2
 ```
 
-For local testing before the app is published to the public index:
+## Quick Start
+
+Provide a small HiFi FASTQ file named `tiny.fq.gz` in a fresh writable directory. Use an unused `tiny` prefix to avoid reusing cached files.
 
 ```sh
-taf install --from .
+taf-hifiasm-v0.25.0-r2 -o tiny -t 4 -f0 tiny.fq.gz 2> tiny.log
 ```
+
+Read `tiny.log` for diagnostics and check the `tiny` prefix for GFA files. This small test does not establish assembly quality.
 
 ## Usage
 
@@ -125,7 +119,17 @@ most convenient:
 taf-hifiasm -o sample.asm -t 32 reads.fq.gz
 ```
 
-## Outputs
+### TAFFISH help
+
+```sh
+taf-hifiasm-v0.25.0-r2 --help
+```
+
+See [this release on TAFFISH Hub](https://taffish.github.io/en/apps/hifiasm/0.25.0-r2/) for the original help and, where available, structured guides, parameters and command previews.
+
+## Inputs and Outputs
+
+### Outputs
 
 hifiasm writes files under the prefix given by `-o`. Common outputs include:
 
@@ -154,7 +158,55 @@ The upstream README also shows an `awk` one-liner for extracting `S` records;
 that conversion is a shell text-processing step rather than a hifiasm runtime
 dependency.
 
-## Package
+## Technical Details
+
+Release: [v0.25.0-r2](https://github.com/taffish/hifiasm/tree/v0.25.0-r2) · [Package manifest](https://github.com/taffish/hifiasm/blob/a528e4e9a51f104d486c9c0660118601aea7abac/taffish.toml) · Image: `ghcr.io/taffish/hifiasm:0.25.0-r2`
+
+<details>
+<summary>Package overview</summary>
+
+TAFFISH wrapper for [hifiasm](https://github.com/chhylp123/hifiasm), a fast
+haplotype-resolved de novo assembler for PacBio HiFi reads, ONT R10 reads,
+Hi-C phasing, trio binning, ultralong-read integration, and T2T-oriented
+assembly modes.
+
+This app packages upstream hifiasm `0.25.0` as a single-command TAFFISH tool.
+The upstream binary reports the internal source version `0.25.0-r726` via
+`hifiasm --version`.
+
+Release `0.25.0-r2` is a help-only TAFFISH update. It keeps the upstream
+software, Dockerfile, runtime dependencies, smoke tests, and command behavior
+unchanged from `0.25.0-r1`, and refreshes the terminal `taf-hifiasm --help`
+text.
+
+</details>
+
+<details>
+<summary>Installation notes and alternatives</summary>
+
+Install from the public TAFFISH Hub index:
+
+```sh
+taf update
+taf install hifiasm
+```
+
+Install the exact release:
+
+```sh
+taf install hifiasm 0.25.0-r2
+```
+
+To test a local source checkout instead:
+
+```sh
+taf install --from .
+```
+
+</details>
+
+<details>
+<summary>Package</summary>
 
 ```text
 name: hifiasm
@@ -164,7 +216,10 @@ kind: tool
 image: ghcr.io/taffish/hifiasm:0.25.0-r2
 ```
 
-## Container
+</details>
+
+<details>
+<summary>Container</summary>
 
 The container image is built from `docker/Dockerfile`. It starts from
 `debian:12-slim`, downloads the upstream `0.25.0` source archive, verifies its
@@ -190,7 +245,10 @@ linux/arm64
 No Python, R, Java, GPU runtime, database, or model download is required for
 the hifiasm binary itself.
 
-## Boundaries
+</details>
+
+<details>
+<summary>Boundaries</summary>
 
 The image intentionally does not bundle `yak`. Trio-binning mode uses
 precomputed parental `.yak` files, but hifiasm does not create those databases
@@ -205,7 +263,15 @@ The public smoke test checks the binary, version/help surface, `zlib` linkage,
 and a tiny offline run with `-f0`. It does not validate biological assembly
 quality on real HiFi, ONT, Hi-C, ultralong, or trio datasets.
 
-## Upstream
+</details>
+
+## License and Citation
+
+TAFFISH packaging: `Apache-2.0`.
+
+Upstream license information: MIT.
+
+### Upstream
 
 - Source: <https://github.com/chhylp123/hifiasm>
 - Documentation: <https://hifiasm.readthedocs.io/en/latest/>
@@ -215,3 +281,7 @@ quality on real HiFi, ONT, Hi-C, ultralong, or trio datasets.
 - DOI: `10.1038/s41592-020-01056-5`
 - DOI: `10.1038/s41587-022-01261-x`
 - DOI: `10.1038/s41592-024-02269-8`
+
+### Citing TAFFISH
+
+Han K et al. [TAFFISH: shell-native command-level reproducibility for bioinformatics](https://doi.org/10.1093/bioinformatics/btag825). *Bioinformatics*. 2026;42(12):btag825.
