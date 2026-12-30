@@ -8,6 +8,10 @@ hifiasm builds haplotype-resolved genome assemblies from PacBio HiFi or Oxford N
 
 **[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
 
+## What's Included
+
+hifiasm 0.25.0 provides `hifiasm` for haplotype-resolved assembly. It can reuse binary caches under an existing output prefix. Trio mode requires separately prepared `.yak` files. The yak program and graph converters are separate.
+
 ## Installation
 
 New to TAFFISH? [Install TAFFISH](https://github.com/taffish/taffish-docs/blob/main/en/quick-start.en.md#install-taffish) and prepare a supported container backend first.
