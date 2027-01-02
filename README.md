@@ -8,7 +8,7 @@ hifiasm is developed by the [hifiasm project](https://hifiasm.readthedocs.io/en/
 
 **TAFFISH Tool** · `hifiasm` · `0.25.0-r2`
 
-📖 **Documentation** — Find installation instructions and package help on [TAFFISH Hub](https://taffish.github.io/en/apps/hifiasm/0.25.0-r2/).\
+📖 **Usage guide** — See how to install and use this version on [TAFFISH Hub](https://taffish.github.io/en/apps/hifiasm/0.25.0-r2/).\
 📦 **Container images** — Available on [Docker Hub](https://hub.docker.com/r/taffish/hifiasm) and [GHCR](https://github.com/taffish/hifiasm/pkgs/container/hifiasm).
 
 **[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
