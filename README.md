@@ -2,9 +2,14 @@
 
 hifiasm builds haplotype-resolved genome assemblies from PacBio HiFi or Oxford Nanopore R10 reads.
 
-> If you use TAFFISH in your research, please [cite the TAFFISH paper](https://doi.org/10.1093/bioinformatics/btag825).
+hifiasm is developed by the [hifiasm project](https://hifiasm.readthedocs.io/en/latest/). [TAFFISH](https://taffish.com) maintains this package and its container images.
 
-**TAFFISH Tool** · `hifiasm` · `0.25.0-r2` · [Upstream](https://hifiasm.readthedocs.io/en/latest/) · [TAFFISH Hub](https://taffish.github.io/en/apps/hifiasm/0.25.0-r2/)
+> If you find TAFFISH useful in your research, please [cite our paper](https://doi.org/10.1093/bioinformatics/btag825).
+
+**TAFFISH Tool** · `hifiasm` · `0.25.0-r2`
+
+📖 **Documentation** — Find installation instructions and package help on [TAFFISH Hub](https://taffish.github.io/en/apps/hifiasm/0.25.0-r2/).\
+📦 **Container images** — Available on [Docker Hub](https://hub.docker.com/r/taffish/hifiasm) and [GHCR](https://github.com/taffish/hifiasm/pkgs/container/hifiasm).
 
 **[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
 
